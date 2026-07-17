@@ -66,4 +66,6 @@ app.post("/api/delete", (req, res) => {
   });
 });
 
-app.listen(3000, () => console.log("Servern kör på http://localhost:3000"));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Servern kör på port ${PORT}`));
+
