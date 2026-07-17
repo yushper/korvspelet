@@ -1,29 +1,9 @@
-db.run(`
-  CREATE TABLE IF NOT EXISTS posts (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    filename TEXT,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-  )
-`);
-
 const express = require("express");
 const multer = require("multer");
 const sqlite3 = require("sqlite3").verbose();
 const path = require("path");
 
-const app = express();
-app.use(express.static("public"));
-app.use("/uploads", express.static("uploads"));
-app.use(express.json());
-
 const db = new sqlite3.Database("database.sqlite");
-
-// Bildlagring
-const storage = multer.diskStorage({
-  destination: "uploads/",
-  filename: (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname))
-});
-const upload = multer({ storage });
 
 // Skapa tabeller
 db.run(`CREATE TABLE IF NOT EXISTS posts (
@@ -37,6 +17,18 @@ db.run(`CREATE TABLE IF NOT EXISTS scores (
   username TEXT PRIMARY KEY,
   count INTEGER DEFAULT 0
 )`);
+
+const app = express();
+app.use(express.static("public"));
+app.use("/uploads", express.static("uploads"));
+app.use(express.json());
+
+// Bildlagring
+const storage = multer.diskStorage({
+  destination: "uploads/",
+  filename: (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname))
+});
+const upload = multer({ storage });
 
 // Hämta feed
 app.get("/api/feed", (req, res) => {
@@ -76,4 +68,3 @@ app.post("/api/delete", (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Servern kör på port ${PORT}`));
-
