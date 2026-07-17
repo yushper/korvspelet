@@ -1,3 +1,11 @@
+db.run(`
+  CREATE TABLE IF NOT EXISTS posts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    filename TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )
+`);
+
 const express = require("express");
 const multer = require("multer");
 const sqlite3 = require("sqlite3").verbose();
