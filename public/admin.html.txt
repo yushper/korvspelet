@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Admin</h1>
+
+  <input type="password" id="pw" placeholder="Lösenord">
+  <button onclick="loadAdmin()">Logga in</button>
+
+  <div id="adminFeed"></div>
+
+  <script>
+    async function loadAdmin() {
+      const pw = document.getElementById("pw").value;
+      const res = await fetch("/api/feed");
+      const feed = await res.json();
+
+      document.getElementById("adminFeed").innerHTML = feed.map(p => `
+        <div>
+          <p>${p.username}</p>
+          <img src="/uploads/${p.image_path}" />
+          <button onclick="del(${p.id}, '${pw}')">Ta bort</button>
+        </div>
+      `).join("");
+    }
+
+    async function del(id, pw) {
+      await fetch("/api/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, password: pw })
+      });
+      loadAdmin();
+    }
+  </script>
+</body>
+</html>

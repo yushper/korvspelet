@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>KORVÄTAR-SPELET 🌭</h1>
+
+  <form id="uploadForm">
+    <input type="text" name="username" placeholder="Ditt namn" required>
+    <input type="file" name="image" accept="image/*" required>
+    <button>Jag åt en korv!</button>
+  </form>
+
+  <h2>Flöde</h2>
+  <div id="feed"></div>
+
+  <h2>Topplista</h2>
+  <div id="toplist"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
